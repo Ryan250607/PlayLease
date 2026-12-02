@@ -1,0 +1,197 @@
+.contract-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.contract-actions [data-slot="button"] {
+  min-height: 46px;
+}
+.header-tools [data-slot="button"] {
+  width: 44px;
+  height: 44px;
+  color: inherit;
+}
+.more-actions summary {
+  min-height: 44px;
+  padding: 12px 4px;
+  cursor: pointer;
+  color: var(--muted-foreground);
+}
+.more-actions > div {
+  display: grid;
+  gap: 6px;
+}
+.contract-history-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .contract-dialog[data-state="open"] {
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
+    max-height: calc(100dvh - 20px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+  }
+  #dialog-body,
+  .guest-page {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .contract-dialog .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contract-dialog .form-grid :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+    border-color: var(--input);
+    border-radius: 10px;
+  }
+  .contract-dialog .form-end {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .contract-dialog .form-end .primary {
+    order: -1;
+  }
+  .guest-page .contract-actions {
+    position: sticky;
+    bottom: 0;
+    padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+    background: var(--background);
+  }
+  .guest-page .contract-paper,
+  .guest-page .signature-box {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 3px 16px oklch(0.2 0.02 265 / .05);
+  }
+  .guest-page .signature-box {
+    padding: 14px;
+    margin: 14px 0;
+    background: var(--card);
+  }
+  .signature-box .panel-head h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .signature-box .panel-head button {
+    flex: none;
+    min-height: 44px;
+  }
+  .contract-history-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+.guest-page .contract-back {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 24px;
+}
+
+/* A small inherited label font triggers automatic focus zoom on iPhone. */
+.login-panel input[type="password"] {
+  font-size: max(16px, 1rem);
+  min-height: 44px;
+}
+
+@media (hover: hover) {
+  .contract-actions button.new-contract:hover {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    border-color: var(--ring);
+  }
+}
+.contract-actions [data-slot="button"] {
+  width: 100%;
+}
+[data-slot="button"],
+[data-slot="tabs-trigger"] {
+  min-height: 44px;
+}
+[data-slot="tabs-list"] {
+  height: auto;
+  width: 100%;
+  padding: 4px;
+  margin: 12px 0;
+}
+[data-slot="tabs-trigger"] {
+  flex: 1;
+}
+.contract-dialog[data-slot="dialog-content"] {
+  display: block;
+  padding: 0;
+  max-height: 90dvh;
+  overflow: auto;
+  width: min(850px, calc(100% - 24px));
+  max-width: none;
+}
+.contract-dialog .dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-right: 52px;
+  background: var(--card);
+}
+.contract-dialog [data-slot="dialog-close"] {
+  z-index: 3;
+  min-width: 36px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  top: 8px;
+}
+[data-slot="native-select-wrapper"] {
+  width: 100%;
+}
+[data-slot="label"]:has(
+  > [data-slot="input"],
+  > [data-slot="native-select-wrapper"],
+  > [data-slot="textarea"]
+) {
+  display: block;
+}
+[data-slot="input"],
+[data-slot="native-select"],
+[data-slot="textarea"] {
+  min-height: 44px;
+  font-size: max(16px, 1rem);
+}
+[data-slot="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+}
+[data-slot="card"] {
+  min-width: 0;
+  gap: 12px;
+}
+[data-slot="dialog-overlay"] {
+  background: var(--overlay);
+}
+[data-slot="dialog-content"].contract-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  translate: none;
+  transform: none;
+  max-height: 90dvh;
+  z-index: 51;
+}
+.contract-dialog .dialog-head {
+  align-items: start;
+}
+.contract-dialog .contract-actions {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}

@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="12" fill="#19365e"/>
-  <path d="M11 13 24 7c-3 9-4 18-3 26l-9 5c-2-9-2-17-1-25Z" fill="#f1f7ff"/>
-  <path d="m28 12 9-4c-3 10-3 19-1 28l-12 5c-2-10 0-20 4-29Z" fill="#9edccf"/>
-  <path d="m28 32 5-2" fill="none" stroke="#244a61" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Aurel</title>
+  <rect width="64" height="64" rx="16" fill="#1A1E26"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="13" stroke="#F5F1E9" stroke-opacity=".16"/>
+  <path d="M14 47 28.5 17h7L50 47h-8L32 26 22 47Z" fill="#D3B383"/>
+  <path d="M27 38h10l3 6H24Z" fill="#1A1E26"/>
 </svg>

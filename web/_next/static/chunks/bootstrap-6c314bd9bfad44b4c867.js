@@ -1,0 +1,2 @@
+(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/1qvlfjhknc6cp.js","static/chunks/2pw_tups0lxc6.js","static/chunks/1wu0snaxmkevt.css"],"runtimeModuleIds":[783,4801]});
+(globalThis["TURBOPACK"] || (globalThis["TURBOPACK"] = [])).push({"otherChunks":["static/chunks/0kvqe_bus2rpo.js","static/chunks/457-u9i2av02r.js"],"runtimeModuleIds":[783,7727]});
