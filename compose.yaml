@@ -1,0 +1,33 @@
+name: ps5-rental-desk
+services:
+  desk:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5185:8080"
+    volumes:
+      - ./data:/data
+      - mobile-status:/run/rental-mobile:ro
+      - mobile-proxy:/run/rental-proxy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+  mobile:
+    image: tailscale/tailscale:stable@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4
+    restart: unless-stopped
+    networks: [mobile-egress]
+    entrypoint: ["/bin/sh", "/setup/mobile.sh"]
+    volumes:
+      - ./mobile:/setup:ro
+      - tailscale-state:/var/lib/tailscale
+      - mobile-status:/run/rental-mobile
+      - mobile-proxy:/run/rental-proxy:ro
+networks:
+  mobile-egress:
+volumes:
+  mobile-proxy:
+  tailscale-state:
+  mobile-status:
