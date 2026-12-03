@@ -208,21 +208,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-[data-slot="tabs-list"] {
-  background: var(--muted);
-  border: 1px solid var(--border);
-}
-[data-slot="tabs-trigger"] {
-  color: var(--muted-foreground);
-}
-[data-slot="tabs-trigger"]:hover {
-  color: var(--foreground);
-}
-[data-slot="tabs-trigger"][data-state="active"] {
-  background: var(--card);
-  color: var(--foreground);
-  box-shadow: 0 1px 2px oklch(0.2 0.02 265 / 0.06);
-}
 [data-slot="button"][data-variant="default"]:hover {
   background: color-mix(in oklab, var(--primary) 88%, var(--brand));
   color: var(--primary-foreground);

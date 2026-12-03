@@ -151,7 +151,7 @@ export function Workspace({ s, open }) {
           setFilter("全部");
         }}
       >
-        <TabsList aria-label="主导航">
+        <TabsList variant="line" className="my-3" aria-label="主导航">
           {["工作台", "设备档案", "租赁记录"].map((t) => (
             <TabsTrigger key={t} value={t}>
               {t}
