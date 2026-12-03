@@ -1,5 +1,11 @@
 *
 !server.py
+!contract_service.py
+!payments.py
+!access.py
+!contracts/
+!contracts/**
+!requirements.txt
 !web/
 !web/**
 !Dockerfile

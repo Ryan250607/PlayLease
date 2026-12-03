@@ -3,8 +3,10 @@ services:
   desk:
     build: .
     restart: unless-stopped
+    environment:
+      PLAYLEASE_LAN_IP: ${PLAYLEASE_LAN_IP:-}
     ports:
-      - "127.0.0.1:5185:8080"
+      - "0.0.0.0:5185:8080"
     volumes:
       - ./data:/data
       - mobile-status:/run/rental-mobile:ro
